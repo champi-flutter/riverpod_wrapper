@@ -190,7 +190,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: "5057a8394561ed029a5f956ef25b2ec4411b2a27"
+      resolved-ref: "4a3dacbd8a55485129f6afa53a89c685538a2d77"
       url: "https://github.com/champi-flutter/custom_core_types.git"
     source: git
     version: "1.3.0+18"
