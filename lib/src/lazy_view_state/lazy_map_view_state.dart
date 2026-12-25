@@ -52,21 +52,21 @@ class LazyMapViewState<K, V> extends LazyMap<K, LazyViewState<V>> {
 }
 
 /// key を指定して遅延初期化を行う ViewModel の型
-class AlterKeyLazyMapViewState<SrcK, OprK, V>
-    extends AlterKeyLazyMap<SrcK, OprK, LazyViewState<V>> {
+class AlterKeyLazyMapViewState<SrcK, RefK, V>
+    extends AlterKeyLazyMap<SrcK, RefK, LazyViewState<V>> {
   AlterKeyLazyMapViewState({
-    required super.onOperated,
+    required super.onReference,
     super.initialData,
     required super.onAnyAccess,
     required super.onNewAccess,
-    required V Function(OprK key) placeholder,
+    required V Function(RefK key) placeholder,
   }) : super(
-         placeholder: (OprK key) => LazyViewState.placeholder(placeholder(key)),
+         placeholder: (RefK key) => LazyViewState.placeholder(placeholder(key)),
        );
 
   /// コピーメソッドのためのプライベートなコンストラクタ
   AlterKeyLazyMapViewState._copy({
-    required super.onOperated,
+    required super.onReference,
     required Map<SrcK, LazyViewState<V>> source,
     required super.onAnyAccess,
     required super.onNewAccess,
@@ -74,7 +74,7 @@ class AlterKeyLazyMapViewState<SrcK, OprK, V>
   }) : super(initialData: source);
 
   /// 受信データを当てはめたコピーを返す
-  AlterKeyLazyMapViewState<SrcK, OprK, V> copyReception(OprK key, V value) =>
+  AlterKeyLazyMapViewState<SrcK, RefK, V> copyReception(SrcK key, V value) =>
       copyWith(key, LazyViewState.data(value));
 
   /// [copyWith] の override
@@ -82,15 +82,15 @@ class AlterKeyLazyMapViewState<SrcK, OprK, V>
   /// 呼び出しは、他のメソッドに限定する。
   @protected
   @override
-  AlterKeyLazyMapViewState<SrcK, OprK, V> copyWith(
-    OprK key,
+  AlterKeyLazyMapViewState<SrcK, RefK, V> copyWith(
+    SrcK key,
     LazyViewState<V> value,
   ) {
     final newMap = Map<SrcK, LazyViewState<V>>.of(source)
-      ..[getSrcKBy(key)] = value;
+      ..[key] = value;
 
     return AlterKeyLazyMapViewState._copy(
-      onOperated: onOperated,
+      onReference: onReference,
       source: newMap,
       onAnyAccess: onAnyAccess,
       onNewAccess: onNewAccess,
@@ -99,11 +99,11 @@ class AlterKeyLazyMapViewState<SrcK, OprK, V>
   }
 
   @override
-  AlterKeyLazyMapViewState<SrcK, OprK, V> copyAs(
+  AlterKeyLazyMapViewState<SrcK, RefK, V> copyAs(
     Map<SrcK, LazyViewState<V>> newMap,
   ) {
     return AlterKeyLazyMapViewState._copy(
-      onOperated: onOperated,
+      onReference: onReference,
       source: newMap,
       onAnyAccess: onAnyAccess,
       onNewAccess: onNewAccess,
