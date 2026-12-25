@@ -55,24 +55,23 @@ class LazyMapViewState<K, V> extends LazyMap<K, LazyViewState<V>> {
 class AlterKeyLazyMapViewState<SrcK, OprK, V>
     extends AlterKeyLazyMap<SrcK, OprK, LazyViewState<V>> {
   AlterKeyLazyMapViewState({
-    required SrcK Function(OprK) onOperated,
+    required super.onOperated,
     super.initialData,
     required super.onAnyAccess,
     required super.onNewAccess,
     required V Function(OprK key) placeholder,
   }) : super(
-         onOperated,
          placeholder: (OprK key) => LazyViewState.placeholder(placeholder(key)),
        );
 
   /// コピーメソッドのためのプライベートなコンストラクタ
   AlterKeyLazyMapViewState._copy({
-    required SrcK Function(OprK) onOperated,
+    required super.onOperated,
     required Map<SrcK, LazyViewState<V>> source,
     required super.onAnyAccess,
     required super.onNewAccess,
     required super.placeholder,
-  }) : super(onOperated, initialData: source);
+  }) : super(initialData: source);
 
   /// 受信データを当てはめたコピーを返す
   AlterKeyLazyMapViewState<SrcK, OprK, V> copyReception(OprK key, V value) =>
@@ -88,7 +87,7 @@ class AlterKeyLazyMapViewState<SrcK, OprK, V>
     LazyViewState<V> value,
   ) {
     final newMap = Map<SrcK, LazyViewState<V>>.of(source)
-      ..[onOperated(key)] = value;
+      ..[getSrcKBy(key)] = value;
 
     return AlterKeyLazyMapViewState._copy(
       onOperated: onOperated,
